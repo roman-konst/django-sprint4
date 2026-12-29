@@ -59,10 +59,17 @@ class Post(PublishedAndCreatedAt):
     text = models.TextField('Текст')
     pub_date = models.DateTimeField(
         'Дата и время публикации',
+        auto_now_add=False,
         # Надо исправить:
         # Для поля pub_date нужен help_text на русском.
         help_text='Если установить дату и время в будущем — '
                   'можно делать отложенные публикации.'
+    )
+    image = models.ImageField(
+        'Изображение',
+        upload_to='posts/',
+        blank=True,
+        null=True,
     )
     author = models.ForeignKey(
         User,
@@ -109,3 +116,27 @@ class Post(PublishedAndCreatedAt):
 
     def __str__(self) -> str:
         return self.title[:STR_LENGTH]
+
+
+class Comment(models.Model):
+    post = models.ForeignKey(
+        Post,
+        on_delete=models.CASCADE,
+        related_name='comments',
+        verbose_name='Публикация',
+    )
+    author = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        verbose_name='Автор комментария',
+    )
+    text = models.TextField('Текст комментария')
+    created_at = models.DateTimeField('Дата создания', auto_now_add=True)
+
+    class Meta:
+        ordering = ('created_at',)
+        verbose_name = 'комментарий'
+        verbose_name_plural = 'Комментарии'
+
+    def __str__(self) -> str:
+        return self.text[:STR_LENGTH]

@@ -150,3 +150,11 @@ media/
 
 sent_emails/
 
+# статика и исходная вёрстка не хранятся в репозитории
+static/
+static-dev/
+html/
+
+# сдаваемые файлы
+submission/
+
